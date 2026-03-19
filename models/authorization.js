@@ -151,9 +151,25 @@ function validateResource(resource) {
   }
 }
 
+const DefaultUserFeatures = ["create:session", "read:session"];
+
+const featuresRoles = {
+  anonymous: ["read:activation_token", "create:session", "create:user"],
+  default: [...DefaultUserFeatures, "update:user"],
+  privileged: [
+    ...DefaultUserFeatures,
+    "update:user:others",
+    "read:user:self",
+    "read:status:all",
+    "read:migrations",
+    "create:migrations",
+  ],
+};
+
 const authorization = {
   can,
   filterOutput,
+  featuresRoles,
 };
 
 export default authorization;
